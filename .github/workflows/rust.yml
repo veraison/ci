@@ -1,5 +1,5 @@
-# Shared CI for Veraison Rust projects: rustfmt, clippy, build & test and
-# cargo-deny.
+# Shared CI for Veraison Rust projects: rustfmt, clippy, build, test,
+# rustdoc and cargo-deny.
 #
 # Typical caller:
 #
@@ -19,7 +19,7 @@
 #       uses: veraison/ci/.github/workflows/rust.yml@main
 #
 # Lints are configured in Cargo.toml ([lints] / [workspace.lints]), so that
-# "cargo clippy" behaves the same locally and in CI.
+# "cargo clippy" and "cargo doc" behave the same locally and in CI.
 name: rust
 
 on:
@@ -42,7 +42,7 @@ on:
         type: string
         default: '["ubuntu-latest"]'
       features:
-        description: "JSON list of cargo feature flags to build and test with"
+        description: "JSON list of cargo feature flags to build, test and document with"
         type: string
         default: '[""]'
       setup:
@@ -136,6 +136,12 @@ jobs:
         run: |
           read -ra features <<< "${FEATURES}"
           cargo test --verbose "${features[@]}"
+      - name: Check documentation
+        env:
+          FEATURES: ${{ matrix.features }}
+        run: |
+          read -ra features <<< "${FEATURES}"
+          cargo doc --no-deps "${features[@]}"
 
   deny:
     name: cargo-deny (${{ matrix.checks }})
