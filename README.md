@@ -9,7 +9,7 @@ Reusable workflows and tool configurations for the Veraison Go and Rust projects
 | [`go-test.yml`](.github/workflows/go-test.yml) | Go build & test |
 | [`go-cover.yml`](.github/workflows/go-cover.yml) | Go minimum test coverage |
 | [`go-lint.yml`](.github/workflows/go-lint.yml) | Go `make lint` |
-| [`rust.yml`](.github/workflows/rust.yml) | Rust lint, test and cargo-deny |
+| [`rust.yml`](.github/workflows/rust.yml) | Rust lint, test, documentation and cargo-deny |
 | [`openapi.yml`](.github/workflows/openapi.yml) | OpenAPI validation |
 
 Example (see each workflow's `inputs` for options):
@@ -38,6 +38,10 @@ jobs:
     with:
       min-coverage: '80.0'
 ```
+
+The Rust test job runs `cargo doc --no-deps` with the same feature flags as
+the build and tests. Set documentation lint levels in `Cargo.toml` under
+`[lints.rustdoc]` or `[workspace.lints.rustdoc]` to apply them locally and in CI.
 
 ## Configurations
 
