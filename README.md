@@ -9,6 +9,7 @@ Reusable workflows and tool configurations for the Veraison Go and Rust projects
 | [`go-test.yml`](.github/workflows/go-test.yml) | Go build & test |
 | [`go-cover.yml`](.github/workflows/go-cover.yml) | Go minimum test coverage |
 | [`go-lint.yml`](.github/workflows/go-lint.yml) | Go `make lint` |
+| [`pkg-go-dev.yml`](.github/workflows/pkg-go-dev.yml) | Update pkg.go.dev when a tag is published |
 | [`rust.yml`](.github/workflows/rust.yml) | Rust lint, test, documentation and cargo-deny |
 | [`openapi.yml`](.github/workflows/openapi.yml) | OpenAPI validation |
 
