@@ -1,0 +1,47 @@
+# Updates pkg.go.dev when a tag is published.
+#
+#   name: pkg-go-dev
+#   on:
+#     push:
+#       tags: ["v*", "**/v*"]
+#   permissions: {}
+#   jobs:
+#     update:
+#       uses: veraison/ci/.github/workflows/pkg-go-dev.yml@main
+#
+# Tags pushed with GITHUB_TOKEN do not trigger workflows, pass them as tag input.
+name: pkg-go-dev
+
+on:
+  workflow_call:
+    inputs:
+      tag:
+        description: "Tag to request, defaults to the tag that triggered the workflow"
+        type: string
+        default: ""
+
+permissions: {}
+
+jobs:
+  update:
+    name: update pkg.go.dev
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Request the version from the Go module proxy
+        env:
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          # https://go.dev/ref/mod#vcs-version
+          module="github.com/${GITHUB_REPOSITORY}"
+          version="${TAG##*/}"
+          if [[ "${TAG}" == */* ]]; then
+            module+="/${TAG%/*}"
+          fi
+          major="${version%%.*}"
+          if [[ "${major}" != v0 && "${major}" != v1 ]]; then
+            module+="/${major}"
+          fi
+          echo "Requesting ${module}@${version}"
+          curl -fsS --retry 5 --retry-all-errors --retry-delay 10 --max-time 30 \
+            "https://proxy.golang.org/${module}/@v/${version}.info"
